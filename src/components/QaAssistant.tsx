@@ -468,9 +468,12 @@ export default function QaAssistant() {
       const replyMsg = getAssistantReply(trimmed);
       setTyping(false);
       setMessages((prev) => [...prev, replyMsg]);
+      markDone(replyMsg.id, replyMsg.text);
       const typingDuration = Math.min(replyMsg.text.length * 6, 3500) + 500;
       window.setTimeout(() => {
-        setMessages((prev) => [...prev, getOutroMessage()]);
+        const outroMsg = getOutroMessage();
+        setMessages((prev) => [...prev, outroMsg]);
+        markDone(outroMsg.id);
       }, typingDuration);
     }, 350);
   };
