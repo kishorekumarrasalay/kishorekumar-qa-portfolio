@@ -34,6 +34,10 @@ export default function Skills() {
           {skills.bentoCards.map((card) => {
             const Icon = iconMap[card.icon as keyof typeof iconMap] || FileText;
             const isLearning = "learning" in card && card.learning;
+            const badgeLabel =
+              "badge" in card && typeof card.badge === "string"
+                ? card.badge
+                : "Learning";
             const isMultiCol = card.items.length > 7;
 
             return (
@@ -65,7 +69,7 @@ export default function Skills() {
                     </h3>
                     {isLearning && (
                       <span className="shrink-0 rounded-full bg-muted/25 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-muted uppercase">
-                        Learning
+                        {badgeLabel}
                       </span>
                     )}
                   </div>

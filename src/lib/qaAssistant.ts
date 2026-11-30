@@ -129,11 +129,17 @@ const RESPONSES: Record<string, () => QaMessage> = {
     ),
 
   skills: () => {
-    const learning = skills.bentoCards
+    const manual = skills.bentoCards
+      .find((c) => c.id === "testing")
+      ?.items.join(", ");
+    const automation = skills.bentoCards
+      .find((c) => c.id === "playwright")
+      ?.items.join(", ");
+    const future = skills.bentoCards
       .find((c) => c.id === "learning")
       ?.items.join(", ");
     return reply(
-      `Kishore's core technical skills:\n\n• Testing Expertise: Manual, Functional, Regression, Smoke, Sanity, Exploratory, UAT, Test Case Design, Bug Reporting, Test Documentation\n• Programming: TypeScript\n• API & Data Validation: API Testing, Postman, REST APIs, Request/Response & Status Code Validation\n• Playwright Automation: Playwright with TypeScript, Page Object Model (POM), Test Automation, Automated Test Execution, Locators and Assertions, Test Reporting\n• Tools: Git, GitHub, VS Code, Google Sheets, Microsoft Excel\n\nCurrently learning: ${learning}`,
+      `Kishore's technical skill set:\n\n• Manual Testing: ${manual}\n\n• Automation: ${automation}\n\n• Future Focus (AI & SDET): ${future}`,
       { links: [{ label: "View Skills", href: "#skills" }] }
     );
   },
