@@ -33,11 +33,11 @@ export interface Suggestion {
 
 export const SUGGESTIONS: Suggestion[] = [
   { label: "👨 About Kishore", query: "Tell me about Kishore" },
-  { label: "💼 Experience", query: "Tell me about Kishore's experience" },
+  { label: "💼 Experience", query: "What is Kishore's work experience?" },
   { label: "🛠️ Skills", query: "What are Kishore's skills?" },
   { label: "🧇 Belgian Waffle", query: "Tell me about the NSO Belgian Waffle project" },
   { label: "🍔 Burger King Mini Game", query: "Tell me about the Burger King Mini Game project" },
-  { label: "🎓 Education", query: "What is Kishore's educational background?" },
+  { label: "🎓 Education", query: "What is Kishore's education?" },
   { label: "🏆 Certifications", query: "What certifications does Kishore have?" },
   { label: "📄 Download Resume", query: "Download resume" },
   { label: "🕐 Availability", query: "Is Kishore available for work?" },
@@ -374,8 +374,15 @@ const INTENTS: Intent[] = [
   { id: "personalProjects", phrases: ["personal project", "personal projects", "own project", "side project", "own build"] },
   { id: "projects", phrases: ["qa projects", "show projects", "your projects", "tested projects"], keywords: ["projects", "project", "portfolio"] },
   { id: "certifications", keywords: ["certification", "certifications", "certificate", "certificates", "certified"] },
-  { id: "experience", phrases: ["work experience"], keywords: ["experience", "career", "companies"] },
-  { id: "education", keywords: ["education", "college", "degree", "study", "studied", "graduation"] },
+  {
+    id: "experience",
+    phrases: ["work experience", "kishore's experience", "his experience", "your experience"],
+    keywords: ["experience", "career", "companies"],
+  },
+  {
+    id: "education",
+    keywords: ["education", "educational", "college", "degree", "study", "studied", "graduation"],
+  },
   { id: "phone", phrases: ["contact number", "phone number"], keywords: ["phone", "mobile", "call", "whatsapp"] },
   { id: "email", keywords: ["email", "gmail", "mail"] },
   { id: "github", phrases: ["git hub", "git and github"], keywords: ["github", "git", "repo", "repository"] },
