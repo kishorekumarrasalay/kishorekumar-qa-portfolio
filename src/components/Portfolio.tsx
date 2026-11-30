@@ -4,6 +4,7 @@ import Link from "next/link";
 import FloatingCard from "./FloatingCard";
 import MagneticButton from "./MagneticButton";
 import { MotionItem, MotionStagger } from "./MotionStagger";
+import PlaywrightRunnerStrip from "./PlaywrightRunnerStrip";
 import SectionHeading from "./SectionHeading";
 import Tag from "./Tag";
 import { portfolioData } from "@/data/portfolio";
@@ -60,6 +61,8 @@ export default function Portfolio() {
             </MotionItem>
           ))}
         </MotionStagger>
+
+        <PlaywrightRunnerStrip />
       </div>
     </section>
   );
