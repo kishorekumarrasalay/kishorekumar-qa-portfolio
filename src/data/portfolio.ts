@@ -152,11 +152,10 @@ export const portfolioData = {
     certifications: {
       title: "Certifications & Currently Learning",
       description:
-        "Actively upskilling in Playwright with TypeScript automation, API testing with Postman, and Generative AI for software testing.",
+        "Actively upskilling in Playwright with TypeScript automation and API testing with Postman.",
       tags: [
         "Playwright with TypeScript",
         "API Testing with Postman",
-        "Generative AI for Software Testing",
       ],
       items: [
         {
