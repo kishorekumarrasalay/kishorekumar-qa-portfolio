@@ -16,7 +16,6 @@ import {
   Moon,
   Sun,
   Bot,
-  TestTube2,
   Download,
 } from "lucide-react";
 
@@ -104,13 +103,6 @@ export default function CommandPalette({
       category: "Navigation",
       icon: Wrench,
       action: () => navigateTo("/#skills"),
-    },
-    {
-      id: "nav-qa-sandbox",
-      title: "Open QA Interactive Sandbox & Test Runner",
-      category: "QA Tools",
-      icon: TestTube2,
-      action: () => navigateTo("/#qa-sandbox"),
     },
     {
       id: "nav-projects",

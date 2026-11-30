@@ -103,8 +103,8 @@ const RESPONSES: Record<string, () => QaMessage> = {
       {
         codeSnippet: `// tests/e2e/checkout.spec.ts\nimport { test, expect } from '@playwright/test';\n\ntest('Verify cart checkout discount formula', async ({ page }) => {\n  await page.goto('/checkout');\n  await page.fill('#promo-code', 'WAFFLE20');\n  await page.click('#apply-btn');\n  await expect(page.locator('.cart-total')).toHaveText('₹599.97');\n});`,
         links: [
-          { label: "⚡ Try Playwright Demo", href: "#qa-sandbox" },
           { label: "View Skills", href: "#skills" },
+          { label: "View Personal Projects", href: "#personal-projects" },
         ],
       }
     ),
@@ -114,7 +114,6 @@ const RESPONSES: Record<string, () => QaMessage> = {
       {
         codeSnippet: `// Postman Tests Tab\npm.test("Status code is 200 OK", function () {\n    pm.response.to.have.status(200);\n    pm.expect(pm.response.json().status).to.eql("success");\n});`,
         links: [
-          { label: "📡 Open API Test Runner", href: "#qa-sandbox" },
           { label: "View Skills", href: "#skills" },
         ],
       }
@@ -124,15 +123,10 @@ const RESPONSES: Record<string, () => QaMessage> = {
       `Manual testing is Kishore's core expertise. He executes functional, regression, smoke, sanity, and exploratory testing across web applications, logging defects with full step-by-step documentation in Google Sheets.`,
       {
         links: [
-          { label: "🐞 Live Bug Hunt", href: "#qa-sandbox" },
+          { label: "View Projects", href: "#portfolio" },
           { label: "View Skills", href: "#skills" },
         ],
       }
-    ),
-  bug_sandbox: () =>
-    reply(
-      `You can test Kishore's interactive QA Lab directly on this page!\nIt features a Live Bug Hunt Sandbox, Postman API runner, and a sample Test Case Explorer.`,
-      { links: [{ label: "🚀 Open QA Sandbox", href: "#qa-sandbox" }] }
     ),
 
   skills: () => {
@@ -212,7 +206,7 @@ const RESPONSES: Record<string, () => QaMessage> = {
   jira: () =>
     reply(
       `Kishore uses Google Sheets daily for defect lifecycle management — writing detailed bug reports (Steps to reproduce, Expected vs Actual, Severity, Screenshots) and maintaining test logs.`,
-      { links: [{ label: "🐞 Try Defect Tracker (Google Sheets)", href: "#qa-sandbox" }] }
+      { links: [{ label: "View Skills", href: "#skills" }] }
     ),
   linkedin: () =>
     reply(`LinkedIn Profile: ${social.linkedin}`, {
@@ -300,7 +294,6 @@ const RESPONSES: Record<string, () => QaMessage> = {
       {
         links: [
           { label: "View in Portfolio", href: "#portfolio" },
-          { label: "Try QA Sandbox", href: "#qa-sandbox" },
         ],
       }
     ),
@@ -328,12 +321,12 @@ const RESPONSES: Record<string, () => QaMessage> = {
   sampleBugReport: () =>
     reply(
       `🐞 Sample Bug Report\n\n**Bug ID:** BUG-042\n**Title:** Login fails with valid credentials on Safari\n\n**Description:**\nThe login form does not authenticate users with valid email/password on Safari v17.\n\n**Steps to Reproduce:**\n1. Open the app on Safari browser\n2. Enter a valid registered email\n3. Enter the correct password\n4. Click the 'Sign In' button\n\n**Expected Result:** User is redirected to the dashboard\n**Actual Result:** Page refreshes — no error shown, user not logged in\n\n**Severity:** High\n**Priority:** P1\n**Environment:** Safari 17.0, macOS Ventura 13.5\n**Reporter:** Kishore Kumar\n**Status:** Open`,
-      { links: [{ label: "🐞 Try Bug Hunt", href: "#qa-sandbox" }] }
+      { links: [{ label: "View Projects", href: "#portfolio" }] }
     ),
   sampleTestCases: () =>
     reply(
       `📋 Sample Test Cases — Login Feature\n\n| ID | Test Case | Type | Expected Result |\n|-----|-----------|------|----------------|\n| TC-01 | Valid email + valid password | Positive | Redirect to dashboard |\n| TC-02 | Valid email + wrong password | Negative | Show 'Incorrect password' error |\n| TC-03 | Unregistered email | Negative | Show 'Account not found' error |\n| TC-04 | Empty email field | Negative | Show 'Email is required' validation |\n| TC-05 | Empty password field | Negative | Show 'Password is required' validation |\n| TC-06 | SQL injection in email field | Edge | No crash; show generic error |\n| TC-07 | 300-char password input | Edge | Input capped or shows length error |\n| TC-08 | Login with caps-lock on | Edge | Show caps-lock warning (if applicable) |`,
-      { links: [{ label: "📋 Test Case Explorer", href: "#qa-sandbox" }] }
+      { links: [{ label: "View Projects", href: "#portfolio" }] }
     ),
 };
 
@@ -347,7 +340,6 @@ interface Intent {
 const INTENTS: Intent[] = [
   { id: "playwright", keywords: ["playwright", "e2e", "cypress", "selenium"] },
   { id: "api", phrases: ["api testing"], keywords: ["api", "postman", "rest", "soap", "json"] },
-  { id: "bug_sandbox", phrases: ["bug hunt", "bug sandbox", "qa lab"], keywords: ["sandbox", "lab", "hunt"] },
   {
     id: "manual",
     phrases: ["manual testing"],
