@@ -7,17 +7,13 @@ test.describe("Spark AI quick-reply buttons", () => {
     await launcher.click();
   });
 
-  test('clicking "Experience" returns verified Ratnam Solutions details and dates', async ({
+  test('clicking "Experience" returns 10+ months and Ratnam Solutions summary', async ({
     page,
   }) => {
     await page.getByRole("button", { name: /Experience/i }).click();
 
+    await expect(page.getByText(/10\+ months/i)).toBeVisible();
     await expect(page.getByText(/Ratnam Solutions Private Limited/i)).toBeVisible();
-    await expect(page.getByText(/18 Mar 2026 – 18 Jun 2026/)).toBeVisible();
-    await expect(page.getByText(/18 Jun 2026 – Present/)).toBeVisible();
-    await expect(page.getByText(/Vasista Matrimony/i)).toBeVisible();
-    await expect(page.getByText(/Vidyarthi Vikas Academy/i)).toBeVisible();
-    await expect(page.getByText(/Burger King Mini Game/i)).toBeVisible();
   });
 
   test('clicking "Download Resume" returns short message and valid PDF link', async ({

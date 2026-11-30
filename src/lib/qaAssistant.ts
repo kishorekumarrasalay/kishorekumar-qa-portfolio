@@ -239,7 +239,7 @@ const RESPONSES: Record<string, () => QaMessage> = {
     }),
   experience: () =>
     reply(
-      `• Role: ${PROFILE.experience.role}\n• QA Intern: ${PROFILE.experience.internPeriod}\n• Full-time permanent Quality Analyst: ${PROFILE.experience.fullTimePeriod}\n• Products tested: ${PROFILE.experience.productsTested.join(", ")}\n• Focus: ${PROFILE.experience.focus}`,
+      `${PROFILE.name} has ${KB.stats.monthsExperience}+ months of hands-on QA experience at ${PROFILE.company} (${PROFILE.location}), working on manual testing, REST API testing with Postman, and upskilling in Playwright with TypeScript.`,
       {
         links: [{ label: "View Experience", href: "#experience" }],
       }
