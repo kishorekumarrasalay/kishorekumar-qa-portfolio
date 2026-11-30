@@ -3,14 +3,11 @@
 import {
   Send,
   X,
-  Volume2,
-  VolumeX,
   Copy,
   Check,
   ThumbsUp,
   ThumbsDown,
   Code,
-  Sparkles,
   Mic,
   MicOff,
 } from "lucide-react";
@@ -18,7 +15,6 @@ import Image from "next/image";
 import { useEffect, useRef, useState, useCallback } from "react";
 import {
   getAssistantReply,
-  getOutroMessage,
   getWelcomeMessage,
   SUGGESTIONS,
   type QaMessage,
@@ -212,7 +208,6 @@ export default function QaAssistant() {
   const [messages, setMessages] = useState<QaMessage[]>([getWelcomeMessage()]);
   const [typing, setTyping] = useState(false);
   const [doneIds, setDoneIds] = useState<Set<string>>(new Set(["welcome"]));
-  const [ttsEnabled, setTtsEnabled] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<FeedbackState>({});
   const [toast, setToast] = useState<string | null>(null);
@@ -228,27 +223,6 @@ export default function QaAssistant() {
     const el = listRef.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, []);
-
-  const speakText = useCallback(
-    (text: string) => {
-      if (
-        !ttsEnabled ||
-        typeof window === "undefined" ||
-        !("speechSynthesis" in window)
-      )
-        return;
-      window.speechSynthesis.cancel();
-      const clean = text.replace(
-        /[\u{1F600}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,
-        ""
-      );
-      const utt = new SpeechSynthesisUtterance(clean);
-      utt.rate = 1.0;
-      utt.pitch = 1.0;
-      window.speechSynthesis.speak(utt);
-    },
-    [ttsEnabled]
-  );
 
   const openChat = () => {
     const welcome = getWelcomeMessage();
@@ -303,18 +277,14 @@ export default function QaAssistant() {
     };
   }, [open]);
 
-  const markDone = useCallback(
-    (id: string, textToSpeak?: string) => {
-      setDoneIds((prev) => {
-        if (prev.has(id)) return prev;
-        const next = new Set(prev);
-        next.add(id);
-        return next;
-      });
-      if (textToSpeak) speakText(textToSpeak);
-    },
-    [speakText]
-  );
+  const markDone = useCallback((id: string) => {
+    setDoneIds((prev) => {
+      if (prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+  }, []);
 
   const copyToClipboard = (text: string, id: string) => {
     navigator.clipboard.writeText(text);
@@ -341,7 +311,6 @@ export default function QaAssistant() {
   // Speech-to-text toggle
   const toggleListening = () => {
     if (typeof window === "undefined") return;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const SR: (new () => { lang: string; continuous: boolean; interimResults: boolean; onresult: ((e: { results: { [n: number]: { [n: number]: { transcript: string } } } }) => void) | null; onerror: (() => void) | null; onend: (() => void) | null; start: () => void; stop: () => void }) | undefined =
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).SpeechRecognition ||
@@ -420,34 +389,35 @@ export default function QaAssistant() {
 
           const reader = res.body.getReader();
           const decoder = new TextDecoder();
-          let full = "";
+          let accumulated = "";
 
           while (true) {
             const { done, value } = await reader.read();
             if (done) break;
-            full += decoder.decode(value, { stream: true });
+            accumulated = accumulated + decoder.decode(value, { stream: true });
+            const currentText = accumulated;
             setMessages((prev) =>
-              prev.map((m) => (m.id === replyId ? { ...m, text: full } : m))
+              prev.map((m) => (m.id === replyId ? { ...m, text: currentText } : m))
             );
             scrollToBottom();
           }
 
-          markDone(replyId, full);
+          markDone(replyId);
 
           const isResumeRelated =
             /resume|cv|curriculum\s*vitae/i.test(trimmed) ||
-            /resume|cv\.pdf/i.test(full);
+            /resume|cv\.pdf/i.test(accumulated);
           if (isResumeRelated) {
             setMessages((prev) =>
               prev.map((m) =>
                 m.id === replyId
                   ? {
                       ...m,
+                      live: false,
                       links: [
                         {
                           label: "Download Resume (PDF)",
                           href: PROFILE.resumeHref,
-                          download: PROFILE.resumeFileName,
                         },
                       ],
                     }
@@ -456,7 +426,6 @@ export default function QaAssistant() {
             );
           }
 
-          setMessages((prev) => [...prev, getOutroMessage()]);
           return;
         }
       } catch {
@@ -468,13 +437,7 @@ export default function QaAssistant() {
       const replyMsg = getAssistantReply(trimmed);
       setTyping(false);
       setMessages((prev) => [...prev, replyMsg]);
-      markDone(replyMsg.id, replyMsg.text);
-      const typingDuration = Math.min(replyMsg.text.length * 6, 3500) + 500;
-      window.setTimeout(() => {
-        const outroMsg = getOutroMessage();
-        setMessages((prev) => [...prev, outroMsg]);
-        markDone(outroMsg.id);
-      }, typingDuration);
+      markDone(replyMsg.id);
     }, 350);
   };
 
@@ -525,7 +488,7 @@ export default function QaAssistant() {
 
             {messages.map((msg) => {
               const isUser = msg.role === "user";
-              const isDone = doneIds.has(msg.id);
+              const isDone = !msg.live || doneIds.has(msg.id);
               const msgFeedback = feedback[msg.id];
 
               return (
@@ -635,7 +598,7 @@ export default function QaAssistant() {
                                   );
                                 }
                               }}
-                              className="inline-flex rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary-light transition hover:bg-primary/20"
+                              className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/15 px-3.5 py-1.5 text-xs font-semibold text-primary-light transition hover:bg-primary hover:text-white"
                             >
                               {link.label}
                             </a>
