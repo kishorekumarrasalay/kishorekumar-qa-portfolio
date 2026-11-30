@@ -23,6 +23,7 @@ import {
   SUGGESTIONS,
   type QaMessage,
 } from "@/lib/qaAssistant";
+import { PROFILE } from "@/data/profile";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -371,7 +372,7 @@ export default function QaAssistant() {
     setIsListening(true);
   };
 
-  const sendMessage = async (text: string) => {
+  const sendMessage = async (text: string, deterministic = false) => {
     const trimmed = text.trim();
     if (!trimmed || typing) return;
 
@@ -392,71 +393,75 @@ export default function QaAssistant() {
       setTimeout(() => setShowLeadForm(true), 1500);
     }
 
-    const history = messages
-      .filter((m) => m.role === "user" || m.role === "assistant")
-      .filter((m) => m.id !== "welcome" && !m.id.startsWith("outro"))
-      .slice(-8)
-      .map((m) => ({ role: m.role as "user" | "assistant", content: m.text }));
+    if (!deterministic) {
+      const history = messages
+        .filter((m) => m.role === "user" || m.role === "assistant")
+        .filter((m) => m.id !== "welcome" && !m.id.startsWith("outro"))
+        .slice(-8)
+        .map((m) => ({ role: m.role as "user" | "assistant", content: m.text }));
 
-    try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: trimmed,
-          history,
-        }),
-      });
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: trimmed,
+            history,
+          }),
+        });
 
-      if (res.ok && res.body) {
-        const replyId = crypto.randomUUID();
-        setTyping(false);
-        setMessages((prev) => [
-          ...prev,
-          { id: replyId, role: "assistant", text: "", live: true },
-        ]);
+        if (res.ok && res.body) {
+          const replyId = crypto.randomUUID();
+          setTyping(false);
+          setMessages((prev) => [
+            ...prev,
+            { id: replyId, role: "assistant", text: "", live: true },
+          ]);
 
-        const reader = res.body.getReader();
-        const decoder = new TextDecoder();
-        let full = "";
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder();
+          let full = "";
 
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          full += decoder.decode(value, { stream: true });
-          setMessages((prev) =>
-            prev.map((m) => (m.id === replyId ? { ...m, text: full } : m))
-          );
-          scrollToBottom();
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            full += decoder.decode(value, { stream: true });
+            setMessages((prev) =>
+              prev.map((m) => (m.id === replyId ? { ...m, text: full } : m))
+            );
+            scrollToBottom();
+          }
+
+          markDone(replyId, full);
+
+          const isResumeRelated =
+            /resume|cv|curriculum\s*vitae/i.test(trimmed) ||
+            /resume|cv\.pdf/i.test(full);
+          if (isResumeRelated) {
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === replyId
+                  ? {
+                      ...m,
+                      links: [
+                        {
+                          label: "Download Resume (PDF)",
+                          href: PROFILE.resumeHref,
+                          download: PROFILE.resumeFileName,
+                        },
+                      ],
+                    }
+                  : m
+              )
+            );
+          }
+
+          setMessages((prev) => [...prev, getOutroMessage()]);
+          return;
         }
-
-        markDone(replyId, full);
-
-        const isResumeRelated =
-          /resume|cv|curriculum\s*vitae/i.test(trimmed) ||
-          /resume|cv\.pdf/i.test(full);
-        if (isResumeRelated) {
-          setMessages((prev) =>
-            prev.map((m) =>
-              m.id === replyId
-                ? {
-                    ...m,
-                    links: [
-                      { label: "📄 Open / View CV (PDF)", href: "/cv.pdf" },
-                      { label: "⬇ Download CV", href: "/cv.pdf", download: true },
-                      { label: "Go to About Section", href: "#about" },
-                    ],
-                  }
-                : m
-            )
-          );
-        }
-
-        setMessages((prev) => [...prev, getOutroMessage()]);
-        return;
+      } catch {
+        // fall through to local reply
       }
-    } catch {
-      // fall through to local reply
     }
 
     window.setTimeout(() => {
@@ -617,7 +622,7 @@ export default function QaAssistant() {
                                 link.download
                                   ? typeof link.download === "string"
                                     ? link.download
-                                    : "Kishore_Kumar_R_Resume.pdf"
+                                    : PROFILE.resumeFileName
                                   : undefined
                               }
                               onClick={() => {
@@ -700,7 +705,7 @@ export default function QaAssistant() {
                 <button
                   key={s.label}
                   type="button"
-                  onClick={() => sendMessage(s.query)}
+                  onClick={() => sendMessage(s.query, true)}
                   className="rounded-full border border-card-border bg-background px-2.5 py-1 text-[10px] font-semibold text-muted transition hover:border-primary/50 hover:text-primary-light hover:bg-primary/5"
                 >
                   {s.label}

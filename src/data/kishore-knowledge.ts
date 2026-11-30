@@ -5,13 +5,14 @@
  * Never add facts here that are not verified.
  */
 import { portfolioData } from "@/data/portfolio";
+import { PROFILE } from "@/data/profile";
 
-const { site, about, experience, skills, personalProjects, social, metrics } =
+const { about, experience, skills, personalProjects, social, metrics } =
   portfolioData;
 
 export const KB = {
-  name: site.name,
-  role: site.role,
+  name: PROFILE.name,
+  role: PROFILE.role,
   email: social.email,
   linkedin: social.linkedin,
   github: social.github,
@@ -69,7 +70,7 @@ export const KB = {
     githubUrl: "githubUrl" in p ? (p.githubUrl as string) : social.github,
   })),
 
-  resumeHref: about.downloads[0]?.href ?? "/cv.pdf",
+  resumeHref: PROFILE.resumeHref,
 
   /** Hard-coded facts about roadmap — matches Currently Learning card */
   learningRoadmap: [

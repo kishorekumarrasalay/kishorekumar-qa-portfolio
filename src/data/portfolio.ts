@@ -97,7 +97,7 @@ export const portfolioData = {
     downloads: [
       {
         label: "Download CV",
-        href: "/cv.pdf",
+        href: "/Kishore_Kumar_Resume.pdf",
         openInNewTab: true,
       },
     ],

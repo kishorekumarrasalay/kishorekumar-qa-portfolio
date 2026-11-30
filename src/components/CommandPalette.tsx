@@ -132,7 +132,7 @@ export default function CommandPalette({
       icon: Download,
       action: () => {
         onClose();
-        window.open("/cv.pdf", "_blank");
+        window.open("/Kishore_Kumar_Resume.pdf", "_blank");
       },
     },
     {

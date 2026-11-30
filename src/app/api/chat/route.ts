@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { KB } from "@/data/kishore-knowledge";
+import { PROFILE } from "@/data/profile";
 
 export const runtime = "nodejs";
 
@@ -72,7 +73,11 @@ ${skillsList}
 ${KB.learningRoadmap.map((r) => `- ${r.skill} [${r.status}]: ${r.goal}`).join("\n")}
 
 ## Work Experience
-${KB.experience.map((e) => `- ${e.title} @ ${e.company} (${e.period}):\n  ${e.description}`).join("\n\n")}
+- Role: ${PROFILE.experience.role}
+- QA Intern: ${PROFILE.experience.internPeriod}
+- Full-time permanent Quality Analyst: ${PROFILE.experience.fullTimePeriod}
+- Products tested: ${PROFILE.experience.productsTested.join(", ")}
+- Focus: ${PROFILE.experience.focus}
 
 ## Tested Web Applications (Commercial Projects)
 1. **NSO — Belgian Waffle**: Supply Chain Management web platform for Belgian Waffle Co. Tested Store Creation, Middleware, and Invoice modules — plus Indent and Entries (Local/Company Purchase, Wastage, Return). Functional, regression, and sanity testing with test cases and bug logging in Google Sheets.
@@ -92,8 +97,8 @@ ${KB.certifications.length > 0 ? KB.certifications.map((c) => `- ${c.title} by $
 ${KB.whyHire.map((w) => `- ${w}`).join("\n")}
 
 ## Resume / CV
-Resume is available to view and download at: /cv.pdf
-When asked about Kishore's resume or CV, invite the visitor to open and view the PDF in their browser or download it directly using the buttons provided. Highlight his 6+ months of experience at Ratnam Solutions, testing HiKode and NSO Belgian Waffle, and his transition toward SDET with Playwright.
+Resume is available for download at: ${PROFILE.resumeHref}
+When asked about ${PROFILE.name}'s resume or CV, reply concisely with "Here's my latest resume." and invite the visitor to use the Download Resume (PDF) button.
 `;
 }
 

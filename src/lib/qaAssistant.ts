@@ -1,9 +1,10 @@
 import { portfolioData } from "@/data/portfolio";
+import { PROFILE } from "@/data/profile";
 
 export interface QaLink {
   label: string;
   href: string;
-  download?: boolean;
+  download?: boolean | string;
 }
 
 export interface QaProjectCard {
@@ -218,31 +219,31 @@ const RESPONSES: Record<string, () => QaMessage> = {
           { label: "📧 Email Me", href: `mailto:${social.email}` },
           { label: "💼 LinkedIn", href: social.linkedin },
           { label: "💻 GitHub", href: social.github },
-          { label: "📄 Open CV (PDF)", href: "/cv.pdf" },
-          { label: "⬇ Download CV", href: "/cv.pdf", download: true },
+          {
+            label: "Download Resume (PDF)",
+            href: PROFILE.resumeHref,
+            download: PROFILE.resumeFileName,
+          },
         ],
       }
     ),
-  resume: () => {
-    return reply(
-      `Certainly! Here is Kishore Kumar R's resume (Quality Analyst with 6+ months experience at Ratnam Solutions):\n\n📄 **Kishore Kumar R — Quality Analyst Resume**\n• Current Role: Quality Analyst at Ratnam Solutions (Hyderabad)\n• Tested platforms: NSO Belgian Waffle, HiKode & Burger King Mini Game\n• Core Skills: Manual Testing, API Testing (Postman), Test Design, JIRA, SQL, Playwright + TS\n\nYou can click below to open the PDF directly in a new tab, or download it immediately to your device:`,
+  resume: () =>
+    reply("Here's my latest resume.", {
+      links: [
+        {
+          label: "Download Resume (PDF)",
+          href: PROFILE.resumeHref,
+          download: PROFILE.resumeFileName,
+        },
+      ],
+    }),
+  experience: () =>
+    reply(
+      `• Role: ${PROFILE.experience.role}\n• QA Intern: ${PROFILE.experience.internPeriod}\n• Full-time permanent Quality Analyst: ${PROFILE.experience.fullTimePeriod}\n• Products tested: ${PROFILE.experience.productsTested.join(", ")}\n• Focus: ${PROFILE.experience.focus}`,
       {
-        links: [
-          { label: "📄 Open / View CV (PDF)", href: "/cv.pdf" },
-          { label: "⬇ Download CV (PDF)", href: "/cv.pdf", download: true },
-          { label: "Go to About Section", href: "#about" },
-        ],
+        links: [{ label: "View Experience", href: "#experience" }],
       }
-    );
-  },
-  experience: () => {
-    const jobs = experience.work.items
-      .map((j) => `• ${j.title} @ ${j.company} (${j.period})\n  ${j.description}`)
-      .join("\n\n");
-    return reply(`Kishore's work experience (6 months total):\n\n${jobs}`, {
-      links: [{ label: "View Experience", href: "#experience" }],
-    });
-  },
+    ),
   education: () =>
     reply(
       `${about.education.degree}\n${about.education.college}\n${about.education.period}\n\n${about.education.summary}`,
@@ -263,8 +264,11 @@ const RESPONSES: Record<string, () => QaMessage> = {
       `Here's why you should consider Kishore:\n\n${KB.whyHire.map((w) => `• ${w}`).join("\n")}`,
       {
         links: [
-          { label: "📄 Open CV (PDF)", href: "/cv.pdf" },
-          { label: "⬇ Download CV", href: "/cv.pdf", download: true },
+          {
+            label: "Download Resume (PDF)",
+            href: PROFILE.resumeHref,
+            download: PROFILE.resumeFileName,
+          },
           { label: "📬 Contact", href: "#contact" },
         ],
       }
@@ -321,8 +325,11 @@ const RESPONSES: Record<string, () => QaMessage> = {
       {
         links: [
           { label: "View Experience", href: "#experience" },
-          { label: "📄 Open CV (PDF)", href: "/cv.pdf" },
-          { label: "⬇ Download CV", href: "/cv.pdf", download: true },
+          {
+            label: "Download Resume (PDF)",
+            href: PROFILE.resumeHref,
+            download: PROFILE.resumeFileName,
+          },
         ],
       }
     ),
