@@ -109,7 +109,7 @@ const RESPONSES: Record<string, () => QaMessage> = {
     ),
   api: () =>
     reply(
-      `Kishore performs robust API testing using Postman — verifying REST & SOAP endpoints, HTTP status codes, JSONPath schema assertions, and Bearer Token auth.\nSample test assertion:`,
+      `Kishore performs robust API testing using Postman — verifying REST endpoints, HTTP status codes, and request/response payload validation.\nSample test assertion:`,
       {
         codeSnippet: `// Postman Tests Tab\npm.test("Status code is 200 OK", function () {\n    pm.response.to.have.status(200);\n    pm.expect(pm.response.json().status).to.eql("success");\n});`,
         links: [
@@ -133,7 +133,7 @@ const RESPONSES: Record<string, () => QaMessage> = {
       .find((c) => c.id === "learning")
       ?.items.join(", ");
     return reply(
-      `Kishore's core technical skills:\n\n• Testing Expertise: Manual, Functional, Regression, Smoke, Sanity, Exploratory, Integration, System, UAT, Test Case Design, Bug Reporting, Test Documentation\n• Programming: TypeScript\n• API & Data Validation: API Testing, Postman, REST/SOAP APIs, JSONPath, JSON Schema Validation, Bearer Token, OAuth 2.0, API Keys\n• Playwright Automation: Playwright with TypeScript, Page Object Model (POM), Test Automation, Automated Test Execution, Locators and Assertions, Test Reporting\n• Tools: Jira, Git, GitHub, VS Code, Google Sheets, Microsoft Excel\n\nCurrently learning: ${learning}`,
+      `Kishore's core technical skills:\n\n• Testing Expertise: Manual, Functional, Regression, Smoke, Sanity, Exploratory, UAT, Test Case Design, Bug Reporting, Test Documentation\n• Programming: TypeScript\n• API & Data Validation: API Testing, Postman, REST APIs, Request/Response & Status Code Validation\n• Playwright Automation: Playwright with TypeScript, Page Object Model (POM), Test Automation, Automated Test Execution, Locators and Assertions, Test Reporting\n• Tools: Git, GitHub, VS Code, Google Sheets, Microsoft Excel\n\nCurrently learning: ${learning}`,
       { links: [{ label: "View Skills", href: "#skills" }] }
     );
   },

@@ -202,7 +202,6 @@ export const portfolioData = {
           "Test Documentation",
           "API Testing with Postman",
           "REST APIs",
-          "Bearer Token",
           "Google Sheets",
           "Excel",
         ],
