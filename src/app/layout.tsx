@@ -3,6 +3,7 @@ import { Inter, Sora } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import QaAssistant from "@/components/QaAssistant";
+import ScrollReset from "@/components/ScrollReset";
 import SiteControls from "@/components/SiteControls";
 import ThemeProvider from "@/components/ThemeProvider";
 import { portfolioData } from "@/data/portfolio";
@@ -108,12 +109,18 @@ export default function RootLayout({
     >
       <head>
         <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0);}catch(e){}`,
+          }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
       <body className="relative min-h-screen antialiased">
         <ThemeProvider>
+          <ScrollReset />
           <SiteControls />
           <div className="relative z-10">{children}</div>
           <QaAssistant />
