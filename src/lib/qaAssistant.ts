@@ -233,7 +233,6 @@ const RESPONSES: Record<string, () => QaMessage> = {
         {
           label: "Download Resume (PDF)",
           href: PROFILE.resumeHref,
-          download: PROFILE.resumeFileName,
         },
       ],
     }),

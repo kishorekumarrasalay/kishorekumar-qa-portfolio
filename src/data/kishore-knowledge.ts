@@ -97,7 +97,7 @@ export const KB = {
   ],
 
   availability:
-    "Actively open to Quality Analyst and SDET roles. Available for full-time positions in Hyderabad or remote.",
+    "Actively open to Quality Analyst and SDET roles. Available for full-time positions in Hyderabad, Bangalore, or remote.",
 
   whyHire: [
     "10+ months of hands-on QA experience across three live products at Ratnam Solutions.",

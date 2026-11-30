@@ -27,7 +27,7 @@ test.describe("Spark AI quick-reply buttons", () => {
     const downloadLink = page.getByRole("link", { name: /Download Resume \(PDF\)/i });
     await expect(downloadLink).toBeVisible();
     await expect(downloadLink).toHaveAttribute("href", "/Kishore_Kumar_Resume.pdf");
-    await expect(downloadLink).toHaveAttribute("download", "Kishore_Kumar_Resume.pdf");
+    await expect(downloadLink).toHaveAttribute("target", "_blank");
 
     const response = await request.get("/Kishore_Kumar_Resume.pdf");
     expect(response.status()).toBe(200);

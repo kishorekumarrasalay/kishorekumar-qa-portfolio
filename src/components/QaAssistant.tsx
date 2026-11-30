@@ -610,7 +610,7 @@ export default function QaAssistant() {
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {msg.links.map((link) => {
                           const isPdf = link.href.endsWith(".pdf") || link.href === "/cv.pdf";
-                          const shouldOpenTab = link.href.startsWith("http") || (isPdf && !link.download);
+                          const shouldOpenTab = link.href.startsWith("http") || isPdf;
 
                           return (
                             <a
@@ -619,7 +619,7 @@ export default function QaAssistant() {
                               target={shouldOpenTab ? "_blank" : undefined}
                               rel={shouldOpenTab ? "noopener noreferrer" : undefined}
                               download={
-                                link.download
+                                !isPdf && link.download
                                   ? typeof link.download === "string"
                                     ? link.download
                                     : PROFILE.resumeFileName
