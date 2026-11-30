@@ -44,65 +44,6 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "hikode",
-    title: "HiKode",
-    tag: "Web",
-    summary:
-      "Manual and exploratory QA for a job application and professional networking platform, with growing API coverage in Postman.",
-    context: {
-      product:
-        "HiKode is a job application and professional networking web platform used by candidates and recruiters.",
-      role: "Quality Analyst — functional, regression, smoke, sanity, and exploratory testing; bug tracking in Google Sheets.",
-    },
-    testingScope: [
-      "Functional testing of auth, profiles, and job flows",
-      "Regression and smoke suites before releases",
-      "Exploratory testing on navigation and forms",
-      "API practice with Postman (auth, CRUD endpoints)",
-    ],
-    approach: {
-      design:
-        "Wrote structured test cases from user stories, prioritized critical paths (login, apply, messaging), and logged defects with clear repro steps in Google Sheets.",
-      tools: ["Google Sheets", "Postman", "Chrome DevTools"],
-    },
-    sampleArtifacts: {
-      testCases: [
-        {
-          id: "TC-HK-001",
-          title: "User can log in with valid credentials",
-          steps: "Open login → enter valid email/password → submit",
-          expected: "User lands on dashboard; session cookie set",
-        },
-        {
-          id: "TC-HK-014",
-          title: "Job application submits with required fields",
-          steps: "Open job → Apply → fill required fields → submit",
-          expected: "Success toast; application appears in My Applications",
-        },
-      ],
-      bugReport: {
-        id: "BUG-HK-042",
-        title: "Apply button remains disabled after filling all required fields",
-        severity: "Major",
-        steps:
-          "1. Open a job posting 2. Fill all required fields 3. Observe Apply button",
-        actual: "Apply stays disabled with no validation message",
-        expected: "Apply enables when required fields are valid",
-      },
-    },
-    metrics: {
-      bugsFound: 65,
-      testCasesExecuted: 140,
-      regressionCycles: 12,
-    },
-    outcome:
-      "Helped stabilize release candidates through consistent regression and clear defect communication with engineering.",
-    learnings: [
-      "Edge cases around form validation need early exploratory passes",
-      "Pairing API checks with UI flows catches contract mismatches sooner",
-    ],
-  },
-  {
     slug: "nso-belgian-waffle",
     title: "NSO — Belgian Waffle",
     tag: "Web",
@@ -181,6 +122,65 @@ export const caseStudies: CaseStudy[] = [
     learnings: [
       "State machines (order status) need explicit transition matrices in test design",
       "Critical severity bugs around stock need immediate regression tagging",
+    ],
+  },
+  {
+    slug: "hikode",
+    title: "HiKode",
+    tag: "Web",
+    summary:
+      "Manual and exploratory QA for a job application and professional networking platform, with growing API coverage in Postman.",
+    context: {
+      product:
+        "HiKode is a job application and professional networking web platform used by candidates and recruiters.",
+      role: "Quality Analyst — functional, regression, smoke, sanity, and exploratory testing; bug tracking in Google Sheets.",
+    },
+    testingScope: [
+      "Functional testing of auth, profiles, and job flows",
+      "Regression and smoke suites before releases",
+      "Exploratory testing on navigation and forms",
+      "API practice with Postman (auth, CRUD endpoints)",
+    ],
+    approach: {
+      design:
+        "Wrote structured test cases from user stories, prioritized critical paths (login, apply, messaging), and logged defects with clear repro steps in Google Sheets.",
+      tools: ["Google Sheets", "Postman", "Chrome DevTools"],
+    },
+    sampleArtifacts: {
+      testCases: [
+        {
+          id: "TC-HK-001",
+          title: "User can log in with valid credentials",
+          steps: "Open login → enter valid email/password → submit",
+          expected: "User lands on dashboard; session cookie set",
+        },
+        {
+          id: "TC-HK-014",
+          title: "Job application submits with required fields",
+          steps: "Open job → Apply → fill required fields → submit",
+          expected: "Success toast; application appears in My Applications",
+        },
+      ],
+      bugReport: {
+        id: "BUG-HK-042",
+        title: "Apply button remains disabled after filling all required fields",
+        severity: "Major",
+        steps:
+          "1. Open a job posting 2. Fill all required fields 3. Observe Apply button",
+        actual: "Apply stays disabled with no validation message",
+        expected: "Apply enables when required fields are valid",
+      },
+    },
+    metrics: {
+      bugsFound: 65,
+      testCasesExecuted: 140,
+      regressionCycles: 12,
+    },
+    outcome:
+      "Helped stabilize release candidates through consistent regression and clear defect communication with engineering.",
+    learnings: [
+      "Edge cases around form validation need early exploratory passes",
+      "Pairing API checks with UI flows catches contract mismatches sooner",
     ],
   },
   {

@@ -75,8 +75,9 @@ ${KB.learningRoadmap.map((r) => `- ${r.skill} [${r.status}]: ${r.goal}`).join("\
 ${KB.experience.map((e) => `- ${e.title} @ ${e.company} (${e.period}):\n  ${e.description}`).join("\n\n")}
 
 ## Tested Web Applications (Commercial Projects)
-- **NSO — Belgian Waffle**: Supply Chain Management web platform for Belgian Waffle Co. Tested Store Creation, Middleware, and Invoice modules — plus Indent and Entries (Local/Company Purchase, Wastage, Return). Functional, regression, and sanity testing with test cases and bug logging in Google Sheets.
-- **HiKode**: Job application and professional networking platform. Executed manual and exploratory testing with ongoing API testing practice in Postman.
+1. **NSO — Belgian Waffle**: Supply Chain Management web platform for Belgian Waffle Co. Tested Store Creation, Middleware, and Invoice modules — plus Indent and Entries (Local/Company Purchase, Wastage, Return). Functional, regression, and sanity testing with test cases and bug logging in Google Sheets.
+2. **HiKode**: Job application and professional networking platform. Executed manual and exploratory testing with ongoing API testing practice in Postman.
+3. **Burger King Mini Game (Burger Storm)**: Children's promotional web game played in stores while waiting for an order. Performed manual, exploratory, usability, and child-safety compliance testing across Account and Registration, Recovery and Withdrawal, Parental Consent, Gameplay (14 worlds, scoring rules, power-ups, daily challenge), and Profile & Leaderboard modules, with 100 test cases designed, 30 defects logged, and 100+ manual game plays tracked in Google Sheets.
 
 ## Personal Automation Projects
 ${KB.personalProjects.map((p) => `- **${p.title}** (${p.status}):\n  ${p.description}\n  Tech Stack: ${p.techStack.join(", ")}\n  Repository: ${p.githubUrl}`).join("\n\n")}

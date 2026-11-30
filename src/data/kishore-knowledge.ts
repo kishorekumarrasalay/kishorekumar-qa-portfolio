@@ -99,7 +99,7 @@ export const KB = {
     "Actively open to Quality Analyst and SDET roles. Available for full-time positions in Hyderabad or remote.",
 
   whyHire: [
-    "10+ months of hands-on QA experience across two live products at Ratnam Solutions.",
+    "10+ months of hands-on QA experience across three live products at Ratnam Solutions.",
     `Logged ${metrics.items.find((i) => i.label === "Bugs logged")?.value ?? 200}+ bugs and written ${metrics.items.find((i) => i.label === "Test cases written")?.value ?? 250}+ test cases with clear documentation.`,
     "Fast learner actively building Playwright automation skills toward an SDET career path.",
     "Strong manual testing foundation: functional, regression, smoke, sanity, exploratory, and UAT.",

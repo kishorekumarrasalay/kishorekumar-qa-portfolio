@@ -36,6 +36,7 @@ export const SUGGESTIONS: Suggestion[] = [
   { label: "🛠️ Skills", query: "What are Kishore's skills?" },
   { label: "📁 Projects", query: "Show Kishore's projects" },
   { label: "🧇 Belgian Waffle", query: "Tell me about the NSO Belgian Waffle project" },
+  { label: "🍔 Burger King Mini Game", query: "Tell me about the Burger King Mini Game project" },
   { label: "🤖 Automation Framework", query: "Tell me about Kishore's automation projects" },
   { label: "🎓 Education", query: "What is Kishore's educational background?" },
   { label: "🏆 Certifications", query: "What certifications does Kishore have?" },
@@ -55,8 +56,9 @@ const PHONE_NUMBER = "+91 94909 46159";
 const PHONE_HREF = "tel:+919490946159";
 
 const PROJECT_TAGS: Record<string, string[]> = {
-  HiKode: ["Manual Testing", "API Testing", "Bug Reports"],
   "NSO — Belgian Waffle": ["Functional", "Regression", "Sanity"],
+  HiKode: ["Manual Testing", "API Testing", "Bug Reports"],
+  "Burger King Mini Game": ["Functional", "Exploratory", "Child Safety"],
 };
 
 function professionalCards(): QaProjectCard[] {
@@ -227,7 +229,7 @@ const RESPONSES: Record<string, () => QaMessage> = {
     ),
   resume: () => {
     return reply(
-      `Certainly! Here is Kishore Kumar R's resume (Quality Analyst with 6+ months experience at Ratnam Solutions):\n\n📄 **Kishore Kumar R — Quality Analyst Resume**\n• Current Role: Quality Analyst at Ratnam Solutions (Hyderabad)\n• Tested platforms: HiKode & NSO Belgian Waffle\n• Core Skills: Manual Testing, API Testing (Postman), Test Design, JIRA, SQL, Playwright + TS\n\nYou can click below to open the PDF directly in a new tab, or download it immediately to your device:`,
+      `Certainly! Here is Kishore Kumar R's resume (Quality Analyst with 6+ months experience at Ratnam Solutions):\n\n📄 **Kishore Kumar R — Quality Analyst Resume**\n• Current Role: Quality Analyst at Ratnam Solutions (Hyderabad)\n• Tested platforms: NSO Belgian Waffle, HiKode & Burger King Mini Game\n• Core Skills: Manual Testing, API Testing (Postman), Test Design, JIRA, SQL, Playwright + TS\n\nYou can click below to open the PDF directly in a new tab, or download it immediately to your device:`,
       {
         links: [
           { label: "📄 Open / View CV (PDF)", href: "/cv.pdf" },
@@ -252,7 +254,7 @@ const RESPONSES: Record<string, () => QaMessage> = {
     ),
   about: () =>
     reply(
-      `${site.name} is a ${site.role} at Ratnam Solutions Private Limited with 6 months of hands-on experience in manual testing, specializing in functional, regression, smoke, sanity, and exploratory testing. Currently testing the NSO Belgian Waffle Supply Chain Management application and the Hikode job application. Continuously enhancing skills in REST API testing, Playwright, and TypeScript to build scalable automation solutions and advance toward an SDET role.`,
+      `${site.name} is a ${site.role} at Ratnam Solutions Private Limited with hands-on experience in manual testing, specializing in functional, regression, smoke, sanity, and exploratory testing. Tested NSO Belgian Waffle (Supply Chain Management), HiKode (job application platform), and Burger King Mini Game (children's promotional web game). Continuously enhancing skills in REST API testing, Playwright, and TypeScript to build scalable automation solutions and advance toward an SDET role.`,
       {
         links: [
           { label: "View About", href: "#about" },
@@ -307,9 +309,19 @@ const RESPONSES: Record<string, () => QaMessage> = {
         ],
       }
     ),
+  burgerKing: () =>
+    reply(
+      `🍔 Burger King Mini Game (Burger Storm)\n\nChildren's promotional web game played in stores while waiting for an order:\n• Modules Tested: Account & Registration, Recovery & Withdrawal, Parental Consent, Gameplay (14 worlds, scoring rules, power-ups, daily challenge), and Profile & Leaderboard.\n• Testing Types: Functional, exploratory, usability, offline behaviour, and child-safety compliance testing.\n• Track Record: 100 test cases designed, 30 defects logged, and 100+ manual game plays tracked in Google Sheets.`,
+      {
+        links: [
+          { label: "View Case Study", href: "/projects/burger-king-mini-game" },
+          { label: "View in Portfolio", href: "#portfolio" },
+        ],
+      }
+    ),
   metrics: () =>
     reply(
-      `📊 Kishore's QA Track Record & Metrics:\n\n• 🐞 Bugs Logged: ${KB.stats.bugsLogged}+ documented with clear reproduction steps & severity\n• 📋 Test Cases Written: ${KB.stats.testCasesWritten}+ covering positive, negative, and edge scenarios\n• 🚀 Products Tested: ${KB.stats.productsTested} live commercial web applications (HiKode & NSO Belgian Waffle)\n• ⏳ Experience: ${KB.stats.monthsExperience}+ months of hands-on QA experience at Ratnam Solutions`,
+      `📊 Kishore's QA Track Record & Metrics:\n\n• 🐞 Bugs Logged: ${KB.stats.bugsLogged}+ documented with clear reproduction steps & severity\n• 📋 Test Cases Written: ${KB.stats.testCasesWritten}+ covering positive, negative, and edge scenarios\n• 🚀 Products Tested: ${KB.stats.productsTested} live commercial web applications (NSO Belgian Waffle, HiKode & Burger King Mini Game)\n• ⏳ Experience: ${KB.stats.monthsExperience}+ months of hands-on QA experience at Ratnam Solutions`,
       {
         links: [
           { label: "View Experience", href: "#experience" },
@@ -347,6 +359,7 @@ const INTENTS: Intent[] = [
   },
   { id: "belgianWaffle", phrases: ["belgian waffle", "nso", "supply chain"], keywords: ["waffle", "nso"] },
   { id: "hikode", phrases: ["hikode", "job application platform"], keywords: ["hikode"] },
+  { id: "burgerKing", phrases: ["burger king", "burger storm", "mini game"], keywords: ["burger"] },
   { id: "metrics", phrases: ["how many bugs", "track record", "statistics", "bugs logged", "test cases written", "stats"], keywords: ["metrics", "stats", "statistics", "numbers"] },
   { id: "jira", keywords: ["jira", "bug", "bugs", "defect", "defects", "ticket", "kanban"] },
   {

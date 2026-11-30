@@ -63,7 +63,7 @@ export const portfolioData = {
   // ----- Home / Hero section -----
   hero: {
     tagline: "Manual Tester | API Testing | Moving toward SDET",
-    bio: "I test web applications at Ratnam Solutions Private Limited, including HiKode and NSO Belgian Waffle, covering functional, regression, smoke, sanity and exploratory testing. I log and track defects in Google Sheets and test REST APIs with Postman. I am building Playwright + TypeScript automation skills through a personal project to grow into an SDET role.",
+    bio: "I test web applications at Ratnam Solutions Private Limited, including NSO Belgian Waffle, HiKode, and Burger King Mini Game, covering functional, regression, smoke, sanity and exploratory testing. I log and track defects in Google Sheets and test REST APIs with Postman. I am building Playwright + TypeScript automation skills through a personal project to grow into an SDET role.",
     roleCycle: [
       "Quality Analyst",
     ],
@@ -132,7 +132,7 @@ export const portfolioData = {
           company: "Ratnam Solutions Private Limited",
           period: "Jun 2026 – Present",
           bullets: [
-            "Perform functional, regression, smoke, sanity and exploratory testing on HiKode and NSO Belgian Waffle web platforms.",
+            "Perform functional, regression, smoke, sanity and exploratory testing on NSO Belgian Waffle, HiKode, and Burger King Mini Game web platforms.",
             "Test REST APIs manually using Postman.",
             "Write test cases and track defects and test documentation in Google Sheets.",
             // [TODO: add one real, measurable result here — e.g. "Reduced critical escapes by X% over N sprints"]
@@ -248,18 +248,6 @@ export const portfolioData = {
     sectionTitle: "Projects",
     projects: [
       {
-        title: "Burger King Mini Game",
-        slug: "burger-king-mini-game",
-        description:
-          "Children's promotional web game (Burger Storm) played in stores while waiting for an order. Performed manual and exploratory testing across gameplay, registration, parental consent, leaderboards and offline behaviour.",
-        tag: "Web",
-        bullets: [
-          "Owned testing across Account and Registration, Parental Consent, Leaderboard and Gameplay modules.",
-          "Covered 14 worlds, scoring rules, power-ups, daily challenge and the Settings and Privacy screens.",
-          "Functional, exploratory, usability and compliance testing with defects tracked in Google Sheets.",
-        ],
-      },
-      {
         title: "NSO — Belgian Waffle",
         slug: "nso-belgian-waffle",
         description:
@@ -277,6 +265,18 @@ export const portfolioData = {
         description:
           "Job application and professional networking platform. Performed manual and exploratory testing on the web application, with ongoing API testing practice using Postman.",
         tag: "Web",
+      },
+      {
+        title: "Burger King Mini Game",
+        slug: "burger-king-mini-game",
+        description:
+          "Children's promotional web game (Burger Storm) played in stores while waiting for an order. Performed manual and exploratory testing across gameplay, registration, parental consent, leaderboards and offline behaviour.",
+        tag: "Web",
+        bullets: [
+          "Owned testing across Account and Registration, Parental Consent, Leaderboard and Gameplay modules.",
+          "Covered 14 worlds, scoring rules, power-ups, daily challenge and the Settings and Privacy screens.",
+          "Functional, exploratory, usability and compliance testing with defects tracked in Google Sheets.",
+        ],
       },
     ],
   },
