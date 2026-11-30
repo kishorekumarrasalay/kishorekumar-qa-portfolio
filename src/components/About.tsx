@@ -89,20 +89,40 @@ export default function About() {
               {about.coreCompetenciesTitle}
             </h3>
             <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {about.coreCompetencies.map((skill) => (
-                <li
-                  key={skill}
-                  className="flex items-center gap-2.5 rounded-xl border border-card-border/80 bg-background/50 px-3 py-2.5"
-                >
-                  <span
-                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary-light"
-                    aria-hidden
-                  />
-                  <span className="text-sm font-medium text-foreground/90">
-                    {skill}
-                  </span>
-                </li>
-              ))}
+              {about.coreCompetencies.map((item) => {
+                const isFuture = item.horizon === "Future";
+                return (
+                  <li
+                    key={item.label}
+                    className={`flex items-start justify-between gap-2.5 rounded-xl border px-3 py-2.5 ${
+                      isFuture
+                        ? "border-dashed border-accent/35 bg-accent/5"
+                        : "border-card-border/80 bg-background/50"
+                    }`}
+                  >
+                    <span className="flex items-start gap-2.5 min-w-0">
+                      <span
+                        className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${
+                          isFuture ? "bg-accent" : "bg-primary-light"
+                        }`}
+                        aria-hidden
+                      />
+                      <span className="text-sm font-medium text-foreground/90">
+                        {item.label}
+                      </span>
+                    </span>
+                    <span
+                      className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wide uppercase ${
+                        isFuture
+                          ? "bg-accent/15 text-accent"
+                          : "bg-primary/10 text-primary-light"
+                      }`}
+                    >
+                      {item.horizon}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </MotionReveal>

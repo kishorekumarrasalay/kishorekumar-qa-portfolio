@@ -111,13 +111,32 @@ export const portfolioData = {
       summary:
         "Built a strong analytical and problem-solving foundation that carried into a career in software quality.",
     },
-    coreCompetenciesTitle: "Core Competencies",
+    coreCompetenciesTitle: "Core Competencies — Present & Future",
     coreCompetencies: [
-      "Clear, reproducible bug reports",
-      "Test case design: positive, negative and boundary",
-      "Exploratory testing of web workflows",
-      "Manual REST API testing with Postman",
-      "Defect lifecycle tracking in Google Sheets",
+      {
+        label: "Functional, Regression, Exploratory, E2E & UAT Testing",
+        horizon: "Present" as const,
+      },
+      {
+        label: "Test Case Design (BVA / EP) & Clear Bug Reporting",
+        horizon: "Present" as const,
+      },
+      {
+        label: "REST API Testing (Postman), SQL & Tracking (JIRA / Sheets)",
+        horizon: "Present" as const,
+      },
+      {
+        label: "Playwright with TypeScript & Page Object Model (POM)",
+        horizon: "Future" as const,
+      },
+      {
+        label: "API Test Automation & CI/CD Pipelines (GitHub Actions)",
+        horizon: "Future" as const,
+      },
+      {
+        label: "Generative AI for Test Case, Data & QA Assistance",
+        horizon: "Future" as const,
+      },
     ],
   },
 
