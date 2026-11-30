@@ -1,7 +1,7 @@
 "use client";
 
-import { Check, Clock, Copy, Eye, Lock, Mail, ShieldCheck } from "lucide-react";
-import { useEffect, useState, type FormEvent } from "react";
+import { Check, Copy, Eye, EyeOff, Mail } from "lucide-react";
+import { useState } from "react";
 import MagneticButton from "./MagneticButton";
 import MotionReveal from "./MotionReveal";
 import { MotionItem, MotionStagger } from "./MotionStagger";
@@ -47,92 +47,10 @@ function IPhoneCardIcon() {
   );
 }
 
-const PHONE_REVEAL_SECONDS = 30;
-const PHONE_VIEWED_KEY = "kk_phone_viewed";
-
-function createChallengePair(): [number, number] {
-  const a = Math.floor(Math.random() * 8) + 2;
-  const b = Math.floor(Math.random() * 8) + 2;
-  return [a, b];
-}
-
 export default function Contact() {
   const { contact, social } = portfolioData;
   const [copied, setCopied] = useState(false);
   const [phoneRevealed, setPhoneRevealed] = useState(false);
-  const [secondsLeft, setSecondsLeft] = useState(PHONE_REVEAL_SECONDS);
-  const [hasViewedOnce, setHasViewedOnce] = useState(false);
-  const [showChallenge, setShowChallenge] = useState(false);
-  const [challengeNums, setChallengeNums] = useState<[number, number]>([4, 3]);
-  const [challengeAnswer, setChallengeAnswer] = useState("");
-  const [challengeError, setChallengeError] = useState("");
-
-  useEffect(() => {
-    if (!phoneRevealed) return;
-    const timer = window.setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          window.clearInterval(timer);
-          setPhoneRevealed(false);
-          setHasViewedOnce(true);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [phoneRevealed]);
-
-  const revealFor30Seconds = () => {
-    setSecondsLeft(PHONE_REVEAL_SECONDS);
-    setPhoneRevealed(true);
-    setShowChallenge(false);
-    setChallengeAnswer("");
-    setChallengeError("");
-  };
-
-  const openChallenge = () => {
-    setChallengeNums(createChallengePair());
-    setChallengeAnswer("");
-    setChallengeError("");
-    setShowChallenge(true);
-  };
-
-  const handleShowNumberClick = () => {
-    let alreadyViewed = hasViewedOnce;
-    try {
-      if (window.sessionStorage.getItem(PHONE_VIEWED_KEY) === "1") {
-        alreadyViewed = true;
-        setHasViewedOnce(true);
-      }
-    } catch {
-      // ignore storage errors
-    }
-
-    if (alreadyViewed) {
-      openChallenge();
-      return;
-    }
-
-    try {
-      window.sessionStorage.setItem(PHONE_VIEWED_KEY, "1");
-    } catch {
-      // ignore storage errors
-    }
-    revealFor30Seconds();
-  };
-
-  const handleVerifyChallenge = (e: FormEvent) => {
-    e.preventDefault();
-    const expected = challengeNums[0] + challengeNums[1];
-    if (Number(challengeAnswer.trim()) === expected) {
-      revealFor30Seconds();
-      return;
-    }
-    setChallengeNums(createChallengePair());
-    setChallengeAnswer("");
-    setChallengeError("Wrong answer, try again");
-  };
 
   const copyEmail = async () => {
     try {
@@ -198,64 +116,31 @@ export default function Contact() {
                 {isPhone ? (
                   phoneRevealed ? (
                     <div className="flex flex-col items-center">
-                      <p className={valueClass(item.type)}>{item.value}</p>
-                      <span className="mt-1.5 inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-400">
-                        <Clock size={10} />
-                        Hides in {secondsLeft}s
-                      </span>
+                      <a
+                        href={item.href ?? undefined}
+                        className={`${valueClass(item.type)} hover:text-primary-light hover:underline`}
+                      >
+                        {item.value}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setPhoneRevealed(false)}
+                        className="mt-2 flex items-center gap-1 rounded-full border border-card-border bg-background/80 px-3 py-1 text-[10px] font-semibold text-muted transition hover:border-primary/40 hover:text-foreground"
+                        aria-label="Hide phone number"
+                      >
+                        <EyeOff size={11} />
+                        Hide number
+                      </button>
                     </div>
-                  ) : showChallenge ? (
-                    <form
-                      onSubmit={handleVerifyChallenge}
-                      className="mt-2 flex w-full max-w-[168px] flex-col items-center gap-1.5"
-                    >
-                      <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-primary-light">
-                        <ShieldCheck size={11} />
-                        Solve: {challengeNums[0]} + {challengeNums[1]} = ?
-                      </span>
-                      <div className="flex w-full items-center gap-1">
-                        <input
-                          type="text"
-                          inputMode="numeric"
-                          pattern="[0-9]*"
-                          maxLength={3}
-                          autoFocus
-                          required
-                          aria-label="Security verification answer"
-                          placeholder="Ans"
-                          value={challengeAnswer}
-                          onChange={(e) => {
-                            setChallengeAnswer(e.target.value);
-                            if (challengeError) setChallengeError("");
-                          }}
-                          className="w-full min-w-0 rounded-lg border border-card-border bg-background px-2 py-1 text-center text-xs text-foreground outline-none focus:border-primary"
-                        />
-                        <button
-                          type="submit"
-                          className="shrink-0 rounded-lg bg-primary px-2.5 py-1 text-[10px] font-semibold text-white transition hover:opacity-90"
-                        >
-                          Verify
-                        </button>
-                      </div>
-                      {challengeError && (
-                        <span className="text-[10px] font-medium text-red-400">
-                          {challengeError}
-                        </span>
-                      )}
-                    </form>
                   ) : (
                     <button
                       type="button"
-                      onClick={handleShowNumberClick}
+                      onClick={() => setPhoneRevealed(true)}
                       className="mt-2 flex items-center gap-1 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-[10px] font-semibold text-primary transition hover:bg-primary/20"
-                      aria-label={
-                        hasViewedOnce
-                          ? "Verify security check to show phone number again"
-                          : "Show phone number"
-                      }
+                      aria-label="Show phone number"
                     >
-                      {hasViewedOnce ? <Lock size={11} /> : <Eye size={11} />}
-                      {hasViewedOnce ? "Verify to view" : "Show number"}
+                      <Eye size={11} />
+                      Show number
                     </button>
                   )
                 ) : (
@@ -270,7 +155,7 @@ export default function Contact() {
                 variant="fadeUp"
                 className="h-full"
               >
-                {item.href && !(isPhone && !phoneRevealed) ? (
+                {item.href && !isPhone ? (
                   <a
                     href={item.href}
                     target={
