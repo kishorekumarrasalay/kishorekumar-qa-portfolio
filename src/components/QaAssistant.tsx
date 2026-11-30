@@ -744,7 +744,7 @@ export default function QaAssistant() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onFocus={() => setTimeout(scrollToBottom, 150)}
-                placeholder="Ask about Kishore's portfolio, skills, projects…"
+                placeholder="Ask about Kishore's portfolio"
                 className="flex-1 bg-transparent py-1 pr-1 text-xs sm:text-sm text-foreground outline-none placeholder:text-muted"
               />
               <button
