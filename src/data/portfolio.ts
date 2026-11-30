@@ -196,6 +196,7 @@ export const portfolioData = {
           "Smoke Testing",
           "Sanity Testing",
           "Exploratory Testing",
+          "UAT Testing",
           "Test Case Design",
           "Bug Reporting",
           "Test Documentation",
@@ -230,12 +231,11 @@ export const portfolioData = {
           "Test Automation Frameworks",
           "Generative AI for Testing",
           // Items moved here pending confirmation they were used professionally:
-          // SOAP APIs, OAuth 2.0, JSONPath, JSON Schema Validation, UAT, Jira, API Keys
+          // SOAP APIs, OAuth 2.0, JSONPath, JSON Schema Validation, Jira, API Keys
           "SOAP APIs",
           "OAuth 2.0",
           "JSONPath",
           "JSON Schema Validation",
-          "UAT Testing",
           "Jira",
           "API Keys",
         ],
