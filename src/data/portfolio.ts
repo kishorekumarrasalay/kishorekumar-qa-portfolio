@@ -171,10 +171,11 @@ export const portfolioData = {
     certifications: {
       title: "Certifications & Currently Learning",
       description:
-        "Actively upskilling in Playwright with TypeScript automation and API testing with Postman.",
+        "Actively upskilling in Playwright with TypeScript automation, AI testing agents, and future-ready QA & SDET workflows.",
       tags: [
         "Playwright with TypeScript",
-        "API Testing with Postman",
+        "AI Testing Agents",
+        "Future QA & SDET",
       ],
       items: [
         {
@@ -253,7 +254,7 @@ export const portfolioData = {
           "Generative AI for Test Case Design",
           "AI-Assisted Test Data Generation",
           "AI Bug Reporting & Documentation",
-          "AI Automation Script Assistance",
+          "AI Testing Agents & Script Assistance",
           "Advanced Playwright Frameworks",
           "CI/CD Pipelines (GitHub Actions)",
           "SOAP APIs & API Keys",
