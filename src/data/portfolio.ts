@@ -160,6 +160,16 @@ export const portfolioData = {
       ],
       items: [
         {
+          title: "MasterClass Software Testing with Jira & Agile - Be a QA Lead",
+          issuer: "Udemy",
+          instructor: "Rahul Shetty Academy",
+          date: "Nov 30, 2026",
+          duration: "10.5 total hours",
+          credentialId: "UC-f8cd6907-b1ca-4124-bb45-9644d4a2b2b4",
+          credentialUrl:
+            "https://ude.my/UC-f8cd6907-b1ca-4124-bb45-9644d4a2b2b4",
+        },
+        {
           title: "Learn Generative AI for Software Testing",
           issuer: "Udemy",
           instructor: "Pavan Kumar",
