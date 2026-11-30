@@ -188,10 +188,10 @@ export const caseStudies: CaseStudy[] = [
     title: "Burger King Mini Game",
     tag: "Web",
     summary:
-      "Children's promotional web game with manual QA focused on functional, exploratory and child-safety testing.",
+      "Interactive in-store promotional web game integrated into the ordering flow, with manual QA focused on functional, exploratory, usability, and compliance testing.",
     context: {
       product:
-        "Burger Storm is a free three-lane runner for children aged 8 to 15, played while waiting for a burger order. Players collect ingredients, dodge obstacles, build burgers and compete on leaderboards across 14 worlds. Because players are children, privacy, parental consent and fair play were as important as the features.",
+        "Burger Storm is a free three-lane runner web game played in Burger King stores. Whenever a customer places an order for any item, the app navigates them into the game so anyone can play at the store while waiting for their order — collecting ingredients, dodging obstacles, building burgers, and competing on leaderboards across 14 worlds, with parental consent, privacy, and fair-play controls built in.",
       role: "Quality Analyst, covering functional, exploratory, usability and compliance testing, with defects tracked in Google Sheets.",
     },
     testingScope: [
@@ -235,7 +235,7 @@ export const caseStudies: CaseStudy[] = [
         "Read the game mechanics document and listed the rules with numbers.",
         "Played the game 100+ times and tested each screen on its own.",
         "Used boundary value, negative and exploratory testing.",
-        "Reviewed child privacy and consent flows.",
+        "Reviewed privacy, parental consent, and account withdrawal flows.",
         "Raised requirement gaps with the BA, such as username reuse after deletion and leaderboard behaviour during the 30-day period.",
       ],
       tools: ["Google Sheets", "Excel", "Screen recording"],
@@ -278,7 +278,7 @@ export const caseStudies: CaseStudy[] = [
     outcome:
       "The testing found one Critical and 13 Major defects, mostly in the account, recovery and leaderboard flows.",
     learnings: [
-      "Child-focused products need extra checks on consent, data removal and clear messages.",
+      "Promotional consumer apps need thorough checks on consent, data removal, and clear validation messages.",
       "Early requirement questions, such as 12 versus 14 worlds, prevented rework later.",
       "Short, repeatable steps and video evidence made the defects easy to reproduce.",
     ],

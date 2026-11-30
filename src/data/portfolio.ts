@@ -251,31 +251,36 @@ export const portfolioData = {
         title: "NSO — Belgian Waffle",
         slug: "nso-belgian-waffle",
         description:
-          "Supply Chain Management web application for Belgian Waffle Co.",
+          "End-to-end Supply Chain Management web application for Belgian Waffle Co., supporting store onboarding, billing, inventory movement, and POS data sync across outlets.",
         tag: "Web",
         bullets: [
-          "Owned testing across Store Creation, Middleware and Invoice modules.",
-          "Covered Indent and Entries: Local/Company Purchase, Wastage, and Return.",
-          "Functional, regression and sanity testing with defects tracked in Google Sheets.",
+          "Owned testing across Store Creation, Middleware integration, and Invoice calculation & GST modules.",
+          "Covered Indent and Entries workflows including Local/Company Purchase, Wastage, and Return stock updates.",
+          "Executed functional, regression, and sanity testing with structured test cases and defects tracked in Google Sheets.",
         ],
       },
       {
         title: "HiKode",
         slug: "hikode",
         description:
-          "Job application and professional networking platform. Performed manual and exploratory testing on the web application, with ongoing API testing practice using Postman.",
+          "Job application and professional networking web platform connecting candidates and recruiters. Tested core user journeys and backend REST APIs to ensure stable release cycles.",
         tag: "Web",
+        bullets: [
+          "Tested user registration, login, profile management, job search, application submission, and networking flows.",
+          "Executed manual REST API testing in Postman across GET, POST, PUT, and DELETE endpoints with status & payload validation.",
+          "Performed functional, regression, smoke, sanity, and exploratory testing with QA release reports and defects tracked in Google Sheets.",
+        ],
       },
       {
         title: "Burger King Mini Game",
         slug: "burger-king-mini-game",
         description:
-          "Children's promotional web game (Burger Storm) played in stores while waiting for an order. Performed manual and exploratory testing across gameplay, registration, parental consent, leaderboards and offline behaviour.",
+          "Interactive in-store promotional web game (Burger Storm) integrated into the ordering flow — whenever a customer orders an item, the app navigates them into the game to play at the store while waiting for their order.",
         tag: "Web",
         bullets: [
-          "Owned testing across Account and Registration, Parental Consent, Leaderboard and Gameplay modules.",
-          "Covered 14 worlds, scoring rules, power-ups, daily challenge and the Settings and Privacy screens.",
-          "Functional, exploratory, usability and compliance testing with defects tracked in Google Sheets.",
+          "Owned testing across Account and Registration, Parental Consent, Leaderboard, and Gameplay modules.",
+          "Covered 14 worlds, scoring rules, power-ups, daily challenges, offline behaviour, and Settings & Privacy screens.",
+          "Executed functional, exploratory, usability, and compliance testing with 100 test cases designed and 30 defects tracked in Google Sheets.",
         ],
       },
     ],

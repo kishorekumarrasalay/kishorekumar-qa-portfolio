@@ -55,7 +55,7 @@ const PHONE_HREF = "tel:+919490946159";
 const PROJECT_TAGS: Record<string, string[]> = {
   "NSO — Belgian Waffle": ["Functional", "Regression", "Sanity"],
   HiKode: ["Manual Testing", "API Testing", "Bug Reports"],
-  "Burger King Mini Game": ["Functional", "Exploratory", "Child Safety"],
+  "Burger King Mini Game": ["Functional", "Exploratory", "Compliance"],
 };
 
 function professionalCards(): QaProjectCard[] {
@@ -250,7 +250,7 @@ const RESPONSES: Record<string, () => QaMessage> = {
     ),
   about: () =>
     reply(
-      `${site.name} is a ${site.role} at Ratnam Solutions Private Limited with hands-on experience in manual testing, specializing in functional, regression, smoke, sanity, and exploratory testing. Tested NSO Belgian Waffle (Supply Chain Management), HiKode (job application platform), and Burger King Mini Game (children's promotional web game). Continuously enhancing skills in REST API testing, Playwright, and TypeScript to build scalable automation solutions and advance toward an SDET role.`,
+      `${site.name} is a ${site.role} at Ratnam Solutions Private Limited with hands-on experience in manual testing, specializing in functional, regression, smoke, sanity, and exploratory testing. Tested NSO Belgian Waffle (Supply Chain Management), HiKode (job application platform), and Burger King Mini Game (in-store ordering promotional web game). Continuously enhancing skills in REST API testing, Playwright, and TypeScript to build scalable automation solutions and advance toward an SDET role.`,
       {
         links: [
           { label: "View About", href: "#about" },
@@ -310,7 +310,7 @@ const RESPONSES: Record<string, () => QaMessage> = {
     ),
   burgerKing: () =>
     reply(
-      `🍔 Burger King Mini Game (Burger Storm)\n\nChildren's promotional web game played in stores while waiting for an order:\n• Modules Tested: Account & Registration, Recovery & Withdrawal, Parental Consent, Gameplay (14 worlds, scoring rules, power-ups, daily challenge), and Profile & Leaderboard.\n• Testing Types: Functional, exploratory, usability, offline behaviour, and child-safety compliance testing.\n• Track Record: 100 test cases designed, 30 defects logged, and 100+ manual game plays tracked in Google Sheets.`,
+      `🍔 Burger King Mini Game (Burger Storm)\n\nInteractive in-store promotional web game — whenever customers order an item, the app navigates them into the game to play while waiting at the store:\n• Modules Tested: Account & Registration, Recovery & Withdrawal, Parental Consent, Gameplay (14 worlds, scoring rules, power-ups, daily challenge), and Profile & Leaderboard.\n• Testing Types: Functional, exploratory, usability, offline behaviour, and privacy/compliance testing.\n• Track Record: 100 test cases designed, 30 defects logged, and 100+ manual game plays tracked in Google Sheets.`,
       {
         links: [
           { label: "View Case Study", href: "/projects/burger-king-mini-game" },
